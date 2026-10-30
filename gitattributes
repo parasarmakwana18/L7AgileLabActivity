@@ -1,0 +1,9 @@
+
+# Auto detect text files and normalize line endings
+* text=auto
+
+# Shell scripts use LF
+*.sh text eol=lf
+
+# Windows batch files use CRLF
+*.bat text eol=crlf
