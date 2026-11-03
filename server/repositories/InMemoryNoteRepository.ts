@@ -1,6 +1,5 @@
-import { randomUUID } from 'node:crypto';
+import { randomUUID } from 'crypto';
 import type { Note, NoteInput, NoteRepository } from './NoteRepository';
-import { networkInterfaces } from 'node:os';
 
 export class InMemoryNoteRepository implements NoteRepository {
   private readonly notes = new Map<string, Note>();
@@ -15,6 +14,7 @@ export class InMemoryNoteRepository implements NoteRepository {
 
   async create(input: NoteInput): Promise<Note> {
     const now = new Date().toISOString();
+
     const note: Note = {
       id: randomUUID(),
       title: input.title,
@@ -22,22 +22,28 @@ export class InMemoryNoteRepository implements NoteRepository {
       createdAt: now,
       updatedAt: now,
     };
+
     this.notes.set(note.id, note);
     return note;
   }
 
-  async update(id: string, input: NoteInput): Promise<Note | undefined> {
+  async update(
+    id: string,
+    input: NoteInput
+  ): Promise<Note | undefined> {
     const existing = this.notes.get(id);
-    if(!existing)
-    {
-        return undefined;
+
+    if (!existing) {
+      return undefined;
     }
-    const updated: Note ={
-        ...existing,
-        title: input.title,
-        body: input.body,
-        updatedAt: new Date().toISOString(),
+
+    const updated: Note = {
+      ...existing,
+      title: input.title,
+      body: input.body,
+      updatedAt: new Date().toISOString(),
     };
+
     this.notes.set(id, updated);
     return updated;
   }
