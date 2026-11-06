@@ -28,14 +28,44 @@ describe('NoteForm', () => {
   });
 
   it('clears the fields after a new note is submitted', async () => {
-    // TODO
+    const user = userEvent.setup();
+    render(<NoteForm onSubmit={vi.fn()} submitLabel="Save Changes" />);
+
+    const titleInput = screen.getByLabelText(/Title/i);
+    const bodyInput = screen.getByLabelText(/Body/i);
+
+    await user.type(titleInput, 'Milk');
+    await user.type(bodyInput, 'Two pints');
+
+    await user.click(screen.getByRole('button', { name: 'Save Changes' }));
+
+    expect(titleInput).toHaveValue('');
+    expect(bodyInput).toHaveValue('');
   });
 
   it('starts with the values of the note being edited', () => {
-    // TODO
+    render(
+      <NoteForm
+        initial={{ title: 'Milk', body: 'Two pints' }}
+        onSubmit={vi.fn()}
+        submitLabel="Save Changes"
+      />
+    );
+
+    expect(screen.getByLabelText(/Title/i)).toHaveValue('Milk');
+    expect(screen.getByLabelText(/Body/i)).toHaveValue('Two pints');
   });
 
   it('calls onCancel when Cancel is clicked', async () => {
-    // TODO
+    const user = userEvent.setup();
+    const onCancel = vi.fn();
+
+    render(
+      <NoteForm onSubmit={vi.fn()} onCancel={onCancel} submitLabel={''} />
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Cancel' }));
+
+    expect(onCancel).toHaveBeenCalledOnce();
   });
 });
