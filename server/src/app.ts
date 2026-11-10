@@ -10,7 +10,7 @@ import { createNotesRouter } from './routes/notes';
 // and production can hand it whatever the factory built.
 export function createApp(
   repository: NoteRepository,
-  publicDir?: string,
+  publicDir?: string
 ): Express {
   const app = express();
   app.disable('x-powered-by');
