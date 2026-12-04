@@ -15,7 +15,6 @@ export default defineConfig({
     // Threads start faster than separate processes on Windows machines.
     pool: 'threads',
     include: ['tests/**/*.test.{ts,tsx}'],
-    setupFiles: ['tests/setup.ts'],
     coverage: {
       provider: 'v8',
       include: ['src/**/*.{ts,tsx}'],
