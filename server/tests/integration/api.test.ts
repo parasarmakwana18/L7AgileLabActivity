@@ -1,11 +1,14 @@
-import type { Express } from 'express';
 import request from 'supertest';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { createApp } from '../../src/app';
 import { InMemoryNoteRepository } from '../../repositories/InMemoryNoteRepository';
 
 describe('notes API', () => {
-  const app = createApp(new InMemoryNoteRepository());
+  let app: ReturnType<typeof createApp>;
+
+  beforeEach(() => {
+    app = createApp(new InMemoryNoteRepository());
+  });
 
   it('reports that the service is healthy', async () => {
     const response = await request(app).get('/api/health');

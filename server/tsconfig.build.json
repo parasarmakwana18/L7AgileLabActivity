@@ -5,8 +5,5 @@
     "rootDir": "./",
     "outDir": "dist"
   },
-  "include": [
-    "src/**/*",
-    "repositories/**/*"
-  ]
+  "include": ["src/**/*", "repositories/**/*"]
 }

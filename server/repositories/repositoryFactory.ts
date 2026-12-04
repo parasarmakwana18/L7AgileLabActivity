@@ -7,6 +7,6 @@ export function createNoteRepository(storeType: string): NoteRepository {
     case 'memory':
       return new InMemoryNoteRepository();
     default:
-      throw new Error(`Unknown storetype: ${storeType}`);
+      throw new Error(`Unknown store type: ${storeType}`);
   }
 }
